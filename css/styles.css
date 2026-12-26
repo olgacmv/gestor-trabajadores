@@ -1,0 +1,122 @@
+:root{
+    --color-banner:#2c3e50;
+    --color-banner-degradado:#34495e;
+    --color-acento:#F39C12;
+    --color-acento-hover:#F5B041;
+    --color-fondo-sitio:#f4f4f4;
+    --color-fondo-bloque:#ffffff;
+    --color-texto-titulos:#2c3e50;
+}
+
+main{
+    flex:1;
+    padding-top:180px;
+}
+
+@media (max-width: 575.98px){
+    main{
+        padding-top:220px;
+    }
+}
+
+.encabezado-fijo{
+    z-index:1030;
+}
+
+h1{ font-size:2.5rem; }
+h2{ font-size:1.75rem; }
+h3{ font-size:1.25rem; }
+
+p{
+    font-size:1rem;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+header{
+    background:linear-gradient(135deg, var(--color-banner), var(--color-banner-degradado));
+}
+
+body{
+    background-color:var(--color-fondo-sitio);
+    font-family:Arial, Helvetica, sans-serif;
+    line-height:1.6;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+main{
+    flex:1;
+}
+
+.titulo-constructora{
+    color:var(--color-fondo-bloque);
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.menu{
+    list-style:none;
+    gap:30px;
+    padding:0;
+    margin:0;
+}
+
+.menu a{
+    text-decoration:none;
+    color:var(--color-fondo-bloque);
+    font-weight:bold;
+    transition:color 0.3s;
+}
+
+.menu a:hover{
+    color:var(--color-acento-hover);
+}
+
+.bloque-contenido{
+    background-color:var(--color-fondo-bloque);
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.bloque-contenido h2,
+.bloque-contenido h3{
+    color:var(--color-texto-titulos);
+    letter-spacing:1px;
+}
+
+.formulario-personal{
+    border-top:2px solid var(--color-fondo-bloque);
+    padding-top:20px;
+}
+
+.boton-enviar{
+    background-color:var(--color-acento);
+    color:var(--color-texto-titulos);
+    font-weight:bold;
+    border:none;
+    transition:background-color 0.3s;
+}
+
+.boton-enviar:hover{
+    background-color:var(--color-acento-hover);
+}
+
+.boton-eliminar{
+    background-color:var(--color-banner);
+    color:var(--color-fondo-bloque);
+    font-weight:bold;
+    border:none;
+    transition:background-color 0.3s;
+}
+
+.boton-eliminar:hover{
+    background-color:var(--color-acento);
+    color:var(--color-texto-titulos);
+}
+
+#tituloConfirmacion{
+    color:var(--color-texto-titulos);
+    letter-spacing:1px;
+}
