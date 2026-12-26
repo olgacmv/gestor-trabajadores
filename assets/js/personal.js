@@ -436,6 +436,23 @@ function inicializarValidacionEnVivo() {
     });
 }
 
+// Cierra el menú si está abierto
+function cerrarMenu() {
+    const menu = document.getElementById('menuPrincipal');
+
+    if (menu && menu.classList.contains('show')) {
+        bootstrap.Collapse.getOrCreateInstance(menu).hide();
+    }
+}
+
+// Asocia el cierre del menú a sus enlaces
+function inicializarMenu() {
+    const enlaces = document.querySelectorAll('.menu a');
+    enlaces.forEach(function (enlace) {
+        enlace.addEventListener('click', cerrarMenu);
+    });
+}
+
 // ===== Inicialización =====
 
 function inicializar() {
@@ -444,6 +461,7 @@ function inicializar() {
     document.getElementById('btnCancelar').addEventListener('click', manejarCancelacion);
     document.getElementById('btnCerrarConfirmacion').addEventListener('click', manejarCancelacion);
     inicializarValidacionEnVivo();
+    inicializarMenu();
     actualizarAvisoVacio();
 }
 

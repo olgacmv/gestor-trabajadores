@@ -13,7 +13,11 @@ main{
     padding-top:180px;
 }
 
+html{ scroll-padding-top:170px; }
+
 @media (max-width: 575.98px){
+    html{ scroll-padding-top:210px; }
+
     main{
         padding-top:220px;
     }
