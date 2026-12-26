@@ -33,9 +33,9 @@ function esFechaFutura(fecha) {
     return fecha > obtenerFechaActual();
 }
 
-// Verifica el formato básico del correo
+// Exige texto sin espacios ni @ antes del @ y un dominio con segmentos separados por puntos
 function formatoCorreoValido(correo) {
-    return correo.includes('@') && correo.includes('.');
+    return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(correo);
 }
 
 // Verifica si el correo ya existe en la lista
