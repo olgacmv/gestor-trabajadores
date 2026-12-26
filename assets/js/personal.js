@@ -20,6 +20,19 @@ const modalConfirmacion = new bootstrap.Modal(document.getElementById('modalConf
 
 // ===== Funciones utilitarias de validación =====
 
+// Devuelve la fecha actual en formato AAAA-MM-DD usando la hora local
+function obtenerFechaActual() {
+    const fecha = new Date();
+    const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+    const dia = String(fecha.getDate()).padStart(2, '0');
+    return `${fecha.getFullYear()}-${mes}-${dia}`;
+}
+
+// Verifica si una fecha es posterior a la fecha actual
+function esFechaFutura(fecha) {
+    return fecha > obtenerFechaActual();
+}
+
 // Verifica el formato básico del correo
 function formatoCorreoValido(correo) {
     return correo.includes('@') && correo.includes('.');
@@ -86,6 +99,8 @@ function validarApellido(datos, errores) {
 function validarNacimiento(datos, errores) {
     if (datos.nacimiento === '') {
         errores.push('La fecha de nacimiento es obligatoria.');
+    } else if (esFechaFutura(datos.nacimiento)) {
+        errores.push('La fecha de nacimiento no puede ser futura.');
     }
 }
 
@@ -111,6 +126,8 @@ function validarCargo(datos, errores) {
 function validarIngreso(datos, errores) {
     if (datos.ingreso === '') {
         errores.push('La fecha de ingreso es obligatoria.');
+    } else if (esFechaFutura(datos.ingreso)) {
+        errores.push('La fecha de ingreso no puede ser futura.');
     } else if (datos.nacimiento !== '' && !ingresoEsValido(datos.nacimiento, datos.ingreso)) {
         errores.push('La fecha de ingreso debe ser posterior a que el trabajador cumpla 18 años.');
     }
