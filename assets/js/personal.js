@@ -47,15 +47,15 @@ function correoYaRegistrado(correo) {
 
 // Calcula la fecha en que la persona cumple 18 años
 function fechaMayoriaEdad(fechaNacimiento) {
-    const fecha = new Date(fechaNacimiento);
-    fecha.setFullYear(fecha.getFullYear() + 18);
-    return fecha;
+    const partes = fechaNacimiento.split('-');
+    const anio = String(Number(partes[0]) + 18).padStart(4, '0');
+    return `${anio}-${partes[1]}-${partes[2]}`;
 }
 
 // Verifica que el ingreso sea posterior a la mayoría de edad
 function ingresoEsValido(fechaNacimiento, fechaIngreso) {
     const minima = fechaMayoriaEdad(fechaNacimiento);
-    return new Date(fechaIngreso) >= minima;
+    return fechaIngreso >= minima;
 }
 
 // Busca un trabajador por su correo
