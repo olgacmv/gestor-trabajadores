@@ -321,6 +321,7 @@ function manejarEnvio(evento) {
 
     if (errores.length > 0) {
         mostrarErrores(errores);
+        marcarTodosLosCampos();
     } else {
         limpiarMensaje();
         abrirConfirmacionRegistro(datos);
@@ -417,9 +418,20 @@ function validarCampo(campo) {
     }
 }
 
+// Valida todos los campos del formulario
+function marcarTodosLosCampos() {
+    const campos = document.querySelectorAll('#form-per [data-error]');
+    campos.forEach(validarCampo);
+}
+
 // Maneja la salida del foco de un campo
 function manejarSalidaCampo(evento) {
     validarCampo(evento.target);
+}
+
+// Evita que el botón de envío quite el foco del último campo
+function evitarPerdidaDeFoco(evento) {
+    evento.preventDefault();
 }
 
 // Limpia todas las marcas del formulario
@@ -457,6 +469,7 @@ function inicializarMenu() {
 
 function inicializar() {
     document.getElementById('form-per').addEventListener('submit', manejarEnvio);
+    document.querySelector('#form-per button[type="submit"]').addEventListener('mousedown', evitarPerdidaDeFoco);
     document.getElementById('btnConfirmar').addEventListener('click', manejarConfirmacion);
     document.getElementById('btnCancelar').addEventListener('click', manejarCancelacion);
     document.getElementById('btnCerrarConfirmacion').addEventListener('click', manejarCancelacion);
