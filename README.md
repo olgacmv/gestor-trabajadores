@@ -8,7 +8,8 @@ Aplicación web para registrar, listar y eliminar trabajadores de una empresa co
 
 - Registro de trabajadores con nombre, apellido, fecha de nacimiento, correo, cargo y fecha de ingreso.
 - Validación al salir de cada campo y al enviar el formulario.
-- Control de correos duplicados, sin distinguir mayúsculas de minúsculas.
+- Validación del formato del correo y control de duplicados, sin distinguir mayúsculas de minúsculas.
+- Rechazo de fechas de nacimiento y de ingreso futuras.
 - Verificación de que el trabajador tenga 18 años cumplidos a la fecha de ingreso.
 - Confirmación en una ventana modal antes de agregar o eliminar.
 - Listado que se actualiza con cada cambio.
@@ -44,19 +45,18 @@ Se necesita conexión a internet para cargar Bootstrap.
 ## Limitaciones conocidas
 
 - Los registros se pierden al recargar la página.
-- La validación del correo es básica: solo comprueba que contenga `@` y `.`.
-- Se aceptan fechas de nacimiento y de ingreso futuras.
+- La validación del correo revisa el formato, no que la dirección exista.
 
-## Mejoras planificadas
+## Versiones
 
-| Versión | Contenido |
-|---|---|
-| v1.0 | Versión entregada en la evaluación |
-| v1.1 | README y corrección de errores |
-| v1.2 | Guardado de los datos en el navegador |
-| v1.3 | Edición, búsqueda y filtro de trabajadores |
-| v1.4 | Casos de prueba documentados |
-| v2.0 | Publicación en línea con GitHub Pages |
+| Versión | Contenido | Estado |
+|---|---|---|
+| v1.0 | Versión entregada en la evaluación | Lista |
+| v1.1 | README y corrección de seis errores | Lista |
+| v1.2 | Guardado de los datos en el navegador | Planificada |
+| v1.3 | Edición, búsqueda y filtro de trabajadores | Planificada |
+| v1.4 | Casos de prueba documentados | Planificada |
+| v2.0 | Publicación en línea con GitHub Pages | Planificada |
 
 ## Autoría
 
