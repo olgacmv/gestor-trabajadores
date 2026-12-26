@@ -12,6 +12,9 @@ let accionPendiente = null;
 // Correo del trabajador que se va a eliminar
 let correoAEliminar = null;
 
+// Temporizador pendiente para limpiar el mensaje
+let temporizadorMensaje = null;
+
 // Instancia del modal de Bootstrap
 const modalConfirmacion = new bootstrap.Modal(document.getElementById('modalConfirmacion'));
 
@@ -131,6 +134,8 @@ function obtenerErrores(datos) {
 
 // Limpia el contenedor de mensajes
 function limpiarMensaje() {
+    clearTimeout(temporizadorMensaje);
+    temporizadorMensaje = null;
     const contenedor = document.getElementById('mensajeValidacion');
     contenedor.innerHTML = '';
     contenedor.className = 'mt-3';
@@ -161,7 +166,7 @@ function mostrarExito(mensaje) {
     const contenedor = document.getElementById('mensajeValidacion');
     contenedor.className = 'mt-3 alert alert-success';
     contenedor.textContent = mensaje;
-    setTimeout(limpiarMensaje, 4000);
+    temporizadorMensaje = setTimeout(limpiarMensaje, 4000);
 }
 
 // ===== Modal de confirmación =====
