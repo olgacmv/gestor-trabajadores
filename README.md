@@ -1,6 +1,6 @@
 # Constructora LUNDEZ: registro de personal
 
-Aplicación web para registrar, listar y eliminar trabajadores de una empresa constructora. Funciona completamente en el navegador, sin servidor ni instalación.
+Aplicación web para registrar, buscar, editar y eliminar trabajadores de una empresa constructora. Funciona completamente en el navegador, sin servidor ni instalación.
 
 > LUNDEZ es una empresa ficticia, creada para un trabajo académico.
 
@@ -11,7 +11,10 @@ Aplicación web para registrar, listar y eliminar trabajadores de una empresa co
 - Validación del formato del correo y control de duplicados, sin distinguir mayúsculas de minúsculas.
 - Rechazo de fechas de nacimiento y de ingreso futuras.
 - Verificación de que el trabajador tenga 18 años cumplidos a la fecha de ingreso.
-- Confirmación en una ventana modal antes de agregar o eliminar.
+- Edición de los datos de un trabajador en el mismo formulario.
+- Búsqueda por nombre, apellido o correo, sin distinguir mayúsculas ni tildes.
+- Filtro por cargo, que se puede combinar con la búsqueda.
+- Confirmación en una ventana modal antes de agregar, editar o eliminar.
 - Listado que se actualiza con cada cambio.
 - Conservación de los registros al recargar o cerrar la página, con `localStorage`.
 - Diseño adaptable a computador y celular.
@@ -55,7 +58,7 @@ Se necesita conexión a internet para cargar Bootstrap.
 | v1.0 | Versión entregada en la evaluación | Lista |
 | v1.1 | README y corrección de seis errores | Lista |
 | v1.2 | Guardado de los datos en el navegador | Lista |
-| v1.3 | Edición, búsqueda y filtro de trabajadores | Planificada |
+| v1.3 | Edición, búsqueda y filtro de trabajadores | Lista |
 | v1.4 | Casos de prueba documentados | Planificada |
 | v2.0 | Publicación en línea con GitHub Pages | Planificada |
 
