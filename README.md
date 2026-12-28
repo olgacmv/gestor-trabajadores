@@ -4,6 +4,8 @@ Aplicación web para registrar, buscar, editar y eliminar trabajadores de una em
 
 > LUNDEZ es una empresa ficticia, creada para un trabajo académico.
 
+**[Probar la aplicación en línea](https://olgacmv.github.io/gestor-trabajadores/)**
+
 ## Capturas
 
 **Listado con búsqueda y filtro**
@@ -42,6 +44,8 @@ Aplicación web para registrar, buscar, editar y eliminar trabajadores de una em
 
 ## Cómo ejecutarlo
 
+La forma más simple es abrir el [sitio publicado](https://olgacmv.github.io/gestor-trabajadores/). Para usarlo en tu computador:
+
 1. Descarga o clona este repositorio.
 2. Abre `index.html` en el navegador.
 
@@ -63,6 +67,55 @@ Se necesita conexión a internet para cargar Bootstrap.
         └── favicon/      Íconos del sitio
 ```
 
+## Documentación técnica
+
+El proyecto no usa clases de JavaScript: la lógica se organiza en funciones cortas, cada una con una sola tarea.
+
+### HTML (`index.html`)
+
+| Elemento | Uso en el proyecto |
+|---|---|
+| `header`, `nav`, `main`, `section`, `footer` | Estructura semántica de la página |
+| `form`, `fieldset`, `legend`, `label` | Formulario de registro y edición |
+| `novalidate` | Desactiva los mensajes del navegador, para mostrar los propios |
+| `data-error` | Indica qué elemento muestra el error de cada campo |
+| `aria-live`, `aria-label`, `role` | Apoyo a lectores de pantalla |
+| Modal de Bootstrap | Confirmación antes de agregar, editar o eliminar |
+
+### CSS (`css/styles.css`)
+
+| Recurso | Uso en el proyecto |
+|---|---|
+| Variables en `:root` | Colores del sitio en un solo lugar |
+| Flexbox en `body` | Mantiene el pie de página al final |
+| `@media` | Ajustes para pantallas de hasta 575 px y 340 px |
+| `scroll-padding-top` | Evita que el encabezado fijo tape los títulos |
+| `.bloque-contenido` | Tarjeta blanca de cada sección |
+| `.boton-enviar`, `.boton-eliminar` | Colores de los botones y su cambio al pasar el cursor |
+
+### JavaScript (`assets/js/personal.js`)
+
+| Grupo | Funciones principales | Qué hacen |
+|---|---|---|
+| Datos | `agregarTrabajador`, `actualizarTrabajador`, `eliminarTrabajador`, `buscarTrabajador` | Administran el arreglo `trabajadores` |
+| Almacenamiento | `guardarTrabajadores`, `cargarTrabajadores` | Guardan y leen los datos en `localStorage` |
+| Validación | `obtenerErrores`, `validarCorreo`, `validarIngreso`, `ingresoEsValido` | Revisan cada campo y reúnen los errores |
+| Edición | `iniciarEdicion`, `terminarEdicion`, `mostrarModoEdicion` | Cambian el formulario entre registro y edición |
+| Búsqueda | `normalizarTexto`, `obtenerTrabajadoresVisibles`, `limpiarBusqueda` | Filtran el listado por texto y cargo |
+| Tabla | `crearFila`, `dibujarTabla`, `actualizarAvisoVacio` | Construyen el listado en pantalla |
+| Eventos | `manejarEnvio`, `manejarConfirmacion`, `manejarClicEditar`, `manejarClicEliminar` | Responden a las acciones de la persona |
+| Inicio | `inicializar` | Conecta los eventos y carga los datos guardados |
+
+Sintaxis y técnicas utilizadas:
+
+- **Métodos de arreglos:** `push`, `find`, `findIndex`, `some`, `filter` y `forEach`.
+- **Plantillas de texto:** por ejemplo, `${datos.nombre} ${datos.apellido}`.
+- **Expresión regular:** comprueba el formato del correo.
+- **`try/catch`:** si los datos guardados están dañados, la aplicación inicia con la lista vacía.
+- **`textContent`:** muestra los datos ingresados como texto, para que no se ejecuten como código HTML.
+- **Fechas como texto `AAAA-MM-DD`:** se comparan directamente, sin errores por la zona horaria.
+- **`normalize('NFD')`:** permite buscar sin distinguir tildes.
+
 ## Pruebas
 
 La versión 1.3 se probó manualmente con 25 casos, todos aprobados. El detalle está en [docs/casos-de-prueba.md](docs/casos-de-prueba.md).
@@ -81,12 +134,21 @@ La versión 1.3 se probó manualmente con 25 casos, todos aprobados. El detalle 
 | v1.2 | Guardado de los datos en el navegador | Lista |
 | v1.3 | Edición, búsqueda y filtro de trabajadores | Lista |
 | v1.4 | Casos de prueba documentados | Lista |
-| v2.0 | Publicación en línea con GitHub Pages | Planificada |
+| v2.0 | Publicación en línea con GitHub Pages | Lista |
 
 ## Autoría
 
 - **Versión 1.0:** trabajo grupal del Instituto Profesional San Sebastián. Integrantes: Gerson Osterlund y Olga Méndez.
 - **Mejoras desde la versión 1.1:** Olga Méndez ([olgacmv](https://github.com/olgacmv)).
+
+## Uso de inteligencia artificial
+
+Las mejoras desde la versión 1.1 se desarrollaron con apoyo de IA:
+
+- **Claude:** planificación, redacción de los prompts y la documentación, y revisión del código.
+- **GitHub Copilot:** escritura del código en Visual Studio Code.
+
+Las decisiones, la aprobación de cada cambio y la ejecución de los 25 casos de prueba documentados son mías.
 
 ## Créditos
 
