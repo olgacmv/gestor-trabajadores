@@ -14,6 +14,9 @@ let accionPendiente = null;
 // Correo del trabajador que se va a eliminar
 let correoAEliminar = null;
 
+// Correo original del trabajador que se está editando
+let correoEnEdicion = null;
+
 // Temporizador pendiente para limpiar el mensaje
 let temporizadorMensaje = null;
 
@@ -64,7 +67,8 @@ function formatoCorreoValido(correo) {
 // Verifica si el correo ya existe en la lista
 function correoYaRegistrado(correo) {
     return trabajadores.some(function (trabajador) {
-        return trabajador.correo.toLowerCase() === correo.toLowerCase();
+        return trabajador.correo !== correoEnEdicion &&
+            trabajador.correo.toLowerCase() === correo.toLowerCase();
     });
 }
 
@@ -258,6 +262,14 @@ function abrirConfirmacionEliminacion(trabajador) {
     modalConfirmacion.show();
 }
 
+// Abre el modal para confirmar los cambios de un trabajador
+function abrirConfirmacionEdicion(datos) {
+    accionPendiente = 'editar';
+    prepararConfirmacion('Confirmar cambios', '¿Deseas guardar los cambios de este trabajador?');
+    construirResumen(datos);
+    modalConfirmacion.show();
+}
+
 // Cierra el modal
 function cerrarConfirmacion() {
     document.activeElement.blur();
@@ -280,6 +292,55 @@ function eliminarTrabajador(correo) {
     guardarTrabajadores();
 }
 
+// Actualiza los datos del trabajador sin cambiar su posición en el array
+function actualizarTrabajador(correoOriginal, datos) {
+    const indice = trabajadores.findIndex(function (trabajador) {
+        return trabajador.correo === correoOriginal;
+    });
+
+    if (indice !== -1) {
+        trabajadores[indice] = datos;
+    }
+
+    guardarTrabajadores();
+}
+
+// Cambia los textos y el botón del formulario según el modo activo
+function mostrarModoEdicion(editando) {
+    document.querySelector('#form-per legend').textContent = editando
+        ? 'Editar trabajador'
+        : 'Formulario de Registro';
+    document.querySelector('#form-per button[type="submit"]').textContent = editando
+        ? 'Guardar cambios'
+        : 'Agregar trabajador';
+    document.getElementById('btnCancelarEdicion').hidden = !editando;
+}
+
+// Carga un trabajador en el formulario y activa el modo edición
+function iniciarEdicion(trabajador) {
+    correoEnEdicion = trabajador.correo;
+    document.getElementById('nombre').value = trabajador.nombre;
+    document.getElementById('apellido').value = trabajador.apellido;
+    document.getElementById('nacimiento').value = trabajador.nacimiento;
+    document.getElementById('correo').value = trabajador.correo;
+    document.getElementById('cargo').value = trabajador.cargo;
+    document.getElementById('ingreso').value = trabajador.ingreso;
+    limpiarTodasLasMarcas();
+    limpiarMensaje();
+    mostrarModoEdicion(true);
+    document.getElementById('formularioPersonal').scrollIntoView();
+    document.getElementById('nombre').focus({ preventScroll: true });
+}
+
+// Restablece el formulario y sale del modo edición
+function terminarEdicion() {
+    document.activeElement.blur();
+    correoEnEdicion = null;
+    document.getElementById('form-per').reset();
+    limpiarTodasLasMarcas();
+    mostrarModoEdicion(false);
+}
+
 // ===== Construcción de la tabla =====
 
 // Crea el botón de eliminar de una fila
@@ -290,6 +351,17 @@ function crearBotonEliminar(correo) {
     boton.textContent = 'Eliminar';
     boton.dataset.correo = correo;
     boton.addEventListener('click', manejarClicEliminar);
+    return boton;
+}
+
+// Crea el botón de editar de una fila
+function crearBotonEditar(correo) {
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'btn btn-sm boton-enviar me-2';
+    boton.textContent = 'Editar';
+    boton.dataset.correo = correo;
+    boton.addEventListener('click', manejarClicEditar);
     return boton;
 }
 
@@ -312,6 +384,8 @@ function crearFila(trabajador) {
     });
 
     const celdaAcciones = document.createElement('td');
+    celdaAcciones.className = 'text-nowrap';
+    celdaAcciones.appendChild(crearBotonEditar(trabajador.correo));
     celdaAcciones.appendChild(crearBotonEliminar(trabajador.correo));
     fila.appendChild(celdaAcciones);
 
@@ -349,8 +423,19 @@ function manejarEnvio(evento) {
         marcarTodosLosCampos();
     } else {
         limpiarMensaje();
-        abrirConfirmacionRegistro(datos);
+        if (correoEnEdicion !== null) {
+            abrirConfirmacionEdicion(datos);
+        } else {
+            abrirConfirmacionRegistro(datos);
+        }
     }
+}
+
+// Maneja el clic en un botón editar de la tabla
+function manejarClicEditar(evento) {
+    const correo = evento.target.dataset.correo;
+    const trabajador = buscarTrabajador(correo);
+    iniciarEdicion(trabajador);
 }
 
 // Maneja el clic en un botón eliminar de la tabla
@@ -368,10 +453,18 @@ function manejarConfirmacion() {
         mostrarExito(`${datos.nombre} ${datos.apellido} fue agregado correctamente.`);
         document.getElementById('form-per').reset();
         limpiarTodasLasMarcas();
+    } else if (accionPendiente === 'editar') {
+        const datos = obtenerDatosFormulario();
+        actualizarTrabajador(correoEnEdicion, datos);
+        mostrarExito(`${datos.nombre} ${datos.apellido} fue actualizado correctamente.`);
+        terminarEdicion();
     } else if (accionPendiente === 'eliminar') {
         const trabajador = buscarTrabajador(correoAEliminar);
         eliminarTrabajador(correoAEliminar);
         mostrarExito(`${trabajador.nombre} ${trabajador.apellido} fue eliminado del registro.`);
+        if (correoAEliminar === correoEnEdicion) {
+            terminarEdicion();
+        }
         correoAEliminar = null;
     }
 
@@ -499,6 +592,11 @@ function inicializar() {
     document.getElementById('btnConfirmar').addEventListener('click', manejarConfirmacion);
     document.getElementById('btnCancelar').addEventListener('click', manejarCancelacion);
     document.getElementById('btnCerrarConfirmacion').addEventListener('click', manejarCancelacion);
+    document.getElementById('btnCancelarEdicion').addEventListener('click', function () {
+        limpiarMensaje();
+        terminarEdicion();
+    });
+    document.getElementById('btnCancelarEdicion').addEventListener('mousedown', evitarPerdidaDeFoco);
     inicializarValidacionEnVivo();
     inicializarMenu();
     dibujarTabla();
