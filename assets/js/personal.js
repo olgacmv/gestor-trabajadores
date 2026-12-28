@@ -6,6 +6,8 @@
 // Array que almacena los trabajadores registrados
 let trabajadores = [];
 
+const CLAVE_ALMACENAMIENTO = 'gestor-trabajadores';
+
 // Acción que está pendiente de confirmación en el modal
 let accionPendiente = null;
 
@@ -17,6 +19,27 @@ let temporizadorMensaje = null;
 
 // Instancia del modal de Bootstrap
 const modalConfirmacion = new bootstrap.Modal(document.getElementById('modalConfirmacion'));
+
+// ===== Almacenamiento en el navegador =====
+
+// Guarda los trabajadores en el almacenamiento local
+function guardarTrabajadores() {
+    try {
+        localStorage.setItem(CLAVE_ALMACENAMIENTO, JSON.stringify(trabajadores));
+    } catch (error) {
+        console.warn('No se pudieron guardar los trabajadores en localStorage.', error);
+    }
+}
+
+// Carga los trabajadores guardados, o devuelve un array vacío si los datos no son válidos
+function cargarTrabajadores() {
+    try {
+        const datos = JSON.parse(localStorage.getItem(CLAVE_ALMACENAMIENTO));
+        return Array.isArray(datos) ? datos : [];
+    } catch (error) {
+        return [];
+    }
+}
 
 // ===== Funciones utilitarias de validación =====
 
@@ -246,6 +269,7 @@ function cerrarConfirmacion() {
 // Agrega un trabajador al array
 function agregarTrabajador(datos) {
     trabajadores.push(datos);
+    guardarTrabajadores();
 }
 
 // Elimina del array el trabajador con el correo indicado
@@ -253,6 +277,7 @@ function eliminarTrabajador(correo) {
     trabajadores = trabajadores.filter(function (trabajador) {
         return trabajador.correo !== correo;
     });
+    guardarTrabajadores();
 }
 
 // ===== Construcción de la tabla =====
@@ -468,6 +493,7 @@ function inicializarMenu() {
 // ===== Inicialización =====
 
 function inicializar() {
+    trabajadores = cargarTrabajadores();
     document.getElementById('form-per').addEventListener('submit', manejarEnvio);
     document.querySelector('#form-per button[type="submit"]').addEventListener('mousedown', evitarPerdidaDeFoco);
     document.getElementById('btnConfirmar').addEventListener('click', manejarConfirmacion);
@@ -475,7 +501,7 @@ function inicializar() {
     document.getElementById('btnCerrarConfirmacion').addEventListener('click', manejarCancelacion);
     inicializarValidacionEnVivo();
     inicializarMenu();
-    actualizarAvisoVacio();
+    dibujarTabla();
 }
 
 inicializar();
