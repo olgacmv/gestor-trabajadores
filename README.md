@@ -72,3 +72,7 @@ La versión 1.3 se probó manualmente con 25 casos, todos aprobados. El detalle 
 
 - **Versión 1.0:** trabajo grupal del Instituto Profesional San Sebastián. Integrantes: Gerson Osterlund y Olga Méndez.
 - **Mejoras desde la versión 1.1:** Olga Méndez ([olgacmv](https://github.com/olgacmv)).
+
+## Créditos
+
+- [Bootstrap](https://getbootstrap.com) y [Bootstrap Icons](https://icons.getbootstrap.com), con licencia MIT. El ícono del sitio usa el dibujo `buildings-fill`, de Bootstrap Icons.
