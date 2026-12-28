@@ -4,6 +4,20 @@ Aplicación web para registrar, buscar, editar y eliminar trabajadores de una em
 
 > LUNDEZ es una empresa ficticia, creada para un trabajo académico.
 
+## Capturas
+
+**Listado con búsqueda y filtro**
+
+![Listado de trabajadores ficticios con buscador, filtro por cargo y botones para editar y eliminar](docs/capturas/listado.png)
+
+**Validación del formulario**
+
+![Formulario con los seis campos en rojo y la lista de errores](docs/capturas/validaciones.png)
+
+**Edición en celular**
+
+![Formulario de edición en una pantalla de celular](docs/capturas/celular.png)
+
 ## Funcionalidades
 
 - Registro de trabajadores con nombre, apellido, fecha de nacimiento, correo, cargo y fecha de ingreso.
@@ -40,6 +54,7 @@ Se necesita conexión a internet para cargar Bootstrap.
 ├── css/
 │   └── styles.css        Estilos propios
 ├── docs/
+│   ├── capturas/         Imágenes del README
 │   └── casos-de-prueba.md  Casos de prueba y resultados
 └── assets/
     ├── js/
