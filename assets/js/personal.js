@@ -348,21 +348,25 @@ function normalizarTexto(texto) {
     return texto.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
-// Devuelve los trabajadores que coinciden con la búsqueda actual
+// Devuelve los trabajadores que coinciden con la búsqueda y el filtro de cargo
 function obtenerTrabajadoresVisibles() {
     const busqueda = normalizarTexto(document.getElementById('buscador').value);
+    const filtroCargo = document.getElementById('filtroCargo').value;
 
     return trabajadores.filter(function (trabajador) {
         const textoTrabajador = normalizarTexto(
             `${trabajador.nombre} ${trabajador.apellido} ${trabajador.correo}`
         );
-        return textoTrabajador.includes(busqueda);
+        const coincideBusqueda = textoTrabajador.includes(busqueda);
+        const coincideCargo = filtroCargo === '' || trabajador.cargo === filtroCargo;
+        return coincideBusqueda && coincideCargo;
     });
 }
 
-// Limpia el campo de búsqueda
+// Limpia la búsqueda y el filtro de cargo
 function limpiarBusqueda() {
     document.getElementById('buscador').value = '';
+    document.getElementById('filtroCargo').value = '';
 }
 
 // ===== Construcción de la tabla =====
@@ -630,6 +634,7 @@ function inicializar() {
     });
     document.getElementById('btnCancelarEdicion').addEventListener('mousedown', evitarPerdidaDeFoco);
     document.getElementById('buscador').addEventListener('input', dibujarTabla);
+    document.getElementById('filtroCargo').addEventListener('change', dibujarTabla);
     inicializarValidacionEnVivo();
     inicializarMenu();
     limpiarBusqueda();

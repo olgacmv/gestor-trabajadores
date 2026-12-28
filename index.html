@@ -146,9 +146,22 @@
                 </h2>
                 <p>A continuación usted podrá editar o eliminar los registros de trabajadores de la empresa.</p>
 
-                <div class="mb-3">
-                    <label for="buscador" class="form-label">Buscar trabajador</label>
-                    <input type="search" id="buscador" class="form-control" placeholder="Nombre, apellido o correo">
+                <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-8">
+                        <label for="buscador" class="form-label">Buscar trabajador</label>
+                        <input type="search" id="buscador" class="form-control" placeholder="Nombre, apellido o correo">
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label for="filtroCargo" class="form-label">Filtrar por cargo</label>
+                        <select id="filtroCargo" class="form-select">
+                            <option value="">Todos los cargos</option>
+                            <option value="Administrativo">Administrativo</option>
+                            <option value="Ayudante">Ayudante</option>
+                            <option value="Jefe de obra">Jefe de obra</option>
+                            <option value="Maestro">Maestro</option>
+                            <option value="Prevencionista de riesgos">Prevencionista de riesgos</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="table-responsive">
