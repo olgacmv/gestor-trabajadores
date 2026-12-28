@@ -13,6 +13,7 @@ Aplicación web para registrar, listar y eliminar trabajadores de una empresa co
 - Verificación de que el trabajador tenga 18 años cumplidos a la fecha de ingreso.
 - Confirmación en una ventana modal antes de agregar o eliminar.
 - Listado que se actualiza con cada cambio.
+- Conservación de los registros al recargar o cerrar la página, con `localStorage`.
 - Diseño adaptable a computador y celular.
 
 ## Tecnologías
@@ -44,7 +45,7 @@ Se necesita conexión a internet para cargar Bootstrap.
 
 ## Limitaciones conocidas
 
-- Los registros se pierden al recargar la página.
+- Los registros se guardan sin cifrar y solo en el navegador usado. La aplicación es una demostración: no debe usarse con datos reales de personas.
 - La validación del correo revisa el formato, no que la dirección exista.
 
 ## Versiones
@@ -53,7 +54,7 @@ Se necesita conexión a internet para cargar Bootstrap.
 |---|---|---|
 | v1.0 | Versión entregada en la evaluación | Lista |
 | v1.1 | README y corrección de seis errores | Lista |
-| v1.2 | Guardado de los datos en el navegador | Planificada |
+| v1.2 | Guardado de los datos en el navegador | Lista |
 | v1.3 | Edición, búsqueda y filtro de trabajadores | Planificada |
 | v1.4 | Casos de prueba documentados | Planificada |
 | v2.0 | Publicación en línea con GitHub Pages | Planificada |
