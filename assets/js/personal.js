@@ -341,6 +341,30 @@ function terminarEdicion() {
     mostrarModoEdicion(false);
 }
 
+// ===== Búsqueda =====
+
+// Normaliza el texto para comparar sin distinguir mayúsculas ni tildes
+function normalizarTexto(texto) {
+    return texto.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+// Devuelve los trabajadores que coinciden con la búsqueda actual
+function obtenerTrabajadoresVisibles() {
+    const busqueda = normalizarTexto(document.getElementById('buscador').value);
+
+    return trabajadores.filter(function (trabajador) {
+        const textoTrabajador = normalizarTexto(
+            `${trabajador.nombre} ${trabajador.apellido} ${trabajador.correo}`
+        );
+        return textoTrabajador.includes(busqueda);
+    });
+}
+
+// Limpia el campo de búsqueda
+function limpiarBusqueda() {
+    document.getElementById('buscador').value = '';
+}
+
 // ===== Construcción de la tabla =====
 
 // Crea el botón de eliminar de una fila
@@ -392,22 +416,28 @@ function crearFila(trabajador) {
     return fila;
 }
 
-// Muestra u oculta el aviso de tabla vacía
-function actualizarAvisoVacio() {
+// Muestra el aviso correspondiente u oculta el aviso si hay resultados
+function actualizarAvisoVacio(cantidadVisible) {
     const aviso = document.getElementById('sinRegistros');
-    aviso.hidden = trabajadores.length > 0;
+    if (trabajadores.length === 0) {
+        aviso.textContent = 'No hay trabajadores registrados.';
+    } else if (cantidadVisible === 0) {
+        aviso.textContent = 'Ningún trabajador coincide con la búsqueda.';
+    }
+    aviso.hidden = cantidadVisible > 0;
 }
 
 // Redibuja la tabla completa a partir del array
 function dibujarTabla() {
     const cuerpo = document.getElementById('cuerpoTabla');
+    const trabajadoresVisibles = obtenerTrabajadoresVisibles();
     cuerpo.innerHTML = '';
 
-    trabajadores.forEach(function (trabajador) {
+    trabajadoresVisibles.forEach(function (trabajador) {
         cuerpo.appendChild(crearFila(trabajador));
     });
 
-    actualizarAvisoVacio();
+    actualizarAvisoVacio(trabajadoresVisibles.length);
 }
 
 // ===== Manejadores de eventos =====
@@ -453,11 +483,13 @@ function manejarConfirmacion() {
         mostrarExito(`${datos.nombre} ${datos.apellido} fue agregado correctamente.`);
         document.getElementById('form-per').reset();
         limpiarTodasLasMarcas();
+        limpiarBusqueda();
     } else if (accionPendiente === 'editar') {
         const datos = obtenerDatosFormulario();
         actualizarTrabajador(correoEnEdicion, datos);
         mostrarExito(`${datos.nombre} ${datos.apellido} fue actualizado correctamente.`);
         terminarEdicion();
+        limpiarBusqueda();
     } else if (accionPendiente === 'eliminar') {
         const trabajador = buscarTrabajador(correoAEliminar);
         eliminarTrabajador(correoAEliminar);
@@ -597,8 +629,10 @@ function inicializar() {
         terminarEdicion();
     });
     document.getElementById('btnCancelarEdicion').addEventListener('mousedown', evitarPerdidaDeFoco);
+    document.getElementById('buscador').addEventListener('input', dibujarTabla);
     inicializarValidacionEnVivo();
     inicializarMenu();
+    limpiarBusqueda();
     dibujarTabla();
 }
 
