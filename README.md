@@ -39,12 +39,18 @@ Se necesita conexión a internet para cargar Bootstrap.
 ├── index.html            Página principal
 ├── css/
 │   └── styles.css        Estilos propios
+├── docs/
+│   └── casos-de-prueba.md  Casos de prueba y resultados
 └── assets/
     ├── js/
     │   └── personal.js   Lógica de la aplicación
     └── img/
         └── favicon/      Íconos del sitio
 ```
+
+## Pruebas
+
+La versión 1.3 se probó manualmente con 25 casos, todos aprobados. El detalle está en [docs/casos-de-prueba.md](docs/casos-de-prueba.md).
 
 ## Limitaciones conocidas
 
@@ -59,10 +65,10 @@ Se necesita conexión a internet para cargar Bootstrap.
 | v1.1 | README y corrección de seis errores | Lista |
 | v1.2 | Guardado de los datos en el navegador | Lista |
 | v1.3 | Edición, búsqueda y filtro de trabajadores | Lista |
-| v1.4 | Casos de prueba documentados | Planificada |
+| v1.4 | Casos de prueba documentados | Lista |
 | v2.0 | Publicación en línea con GitHub Pages | Planificada |
 
 ## Autoría
 
-- **Versión 1.0:** trabajo grupal del Instituto Profesional San Sebastián. Integrantes: Gerson Osterlund y Olga Mendez.
-- **Mejoras desde la versión 1.1:** Olga Mendez ([olgacmv](https://github.com/olgacmv)).
+- **Versión 1.0:** trabajo grupal del Instituto Profesional San Sebastián. Integrantes: Gerson Osterlund y Olga Méndez.
+- **Mejoras desde la versión 1.1:** Olga Méndez ([olgacmv](https://github.com/olgacmv)).
